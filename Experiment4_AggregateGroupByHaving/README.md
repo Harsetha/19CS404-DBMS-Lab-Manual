@@ -343,11 +343,5 @@ having AVG(price) between 10 and 15;
 
 <img width="1019" height="444" alt="image" src="https://github.com/user-attachments/assets/5173e8cd-4e32-4c7c-a545-2814c1a9b946" />
 
-# RESULT:
-SQL queries using aggregate functions (COUNT, SUM, AVG, MIN, MAX), the GROUP BY clause, and the HAVING clause were successfully written, executed, and verified to group records and filter aggregated data as required.
-
-
-
-
 ## RESULT
 Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.

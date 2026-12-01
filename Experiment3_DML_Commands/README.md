@@ -47,123 +47,159 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
--- Paste Question 1 here
-
+Insert a new student record with ID 6, Name 'Sneha', Department 'IT', Marks 92 and City 'Chennai'.
 ```sql
--- Paste your SQL code below for Question 1
+INSERT INTO STUDENT
+VALUES (6, 'Sneha', 'IT', 92, 'Chennai');
+
+COMMIT;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="497" height="277" alt="image" src="https://github.com/user-attachments/assets/0eacd8e4-9947-4204-8b30-2ee7257d50e0" />
+
+
 
 **Question 2**
 ---
--- Paste Question 2 here
-
+Insert a student record with ID 7, Name 'Rahul', Department 'CSE', Marks 80 and City 'Coimbatore'.
 ```sql
--- Paste your SQL code below for Question 2
+INSERT INTO STUDENT VALUES (1, 'Arun', 'IT', 85, 'Chennai');
+INSERT INTO STUDENT VALUES (2, 'Priya', 'CSE', 90, 'Madurai');
+INSERT INTO STUDENT VALUES (3, 'Kumar', 'IT', 75, 'Salem');
+INSERT INTO STUDENT VALUES (4, 'Divya', 'ECE', 88, 'Chennai');
+INSERT INTO STUDENT VALUES (5, 'Ravi', 'CSE', 65, 'Trichy');
+
+COMMIT;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="492" height="278" alt="image" src="https://github.com/user-attachments/assets/084b6740-1684-44a3-a26e-4c57195aca7b" />
+
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Display all records from the STUDENT table.
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT * FROM STUDENT;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1056" height="496" alt="image" src="https://github.com/user-attachments/assets/d930e446-d622-4351-af94-2f0e00e0fa52" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Display the names and marks of students who scored more than 80.
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT NAME, MARKS
+FROM STUDENT
+WHERE MARKS > 80;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="617" height="242" alt="image" src="https://github.com/user-attachments/assets/623f2cf4-135d-4ce1-9a36-f69c9a0c66db" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Display all students belonging to the IT department.
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT *
+FROM STUDENT
+WHERE DEPARTMENT = 'IT';
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1040" height="250" alt="image" src="https://github.com/user-attachments/assets/532197da-401d-4999-ad47-47c1e0ff6497" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Update the marks of student ID 3 to 82.
 
 ```sql
--- Paste your SQL code below for Question 6
+UPDATE STUDENT
+SET MARKS = 82
+WHERE ID = 3;
+
+COMMIT;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="678" height="372" alt="image" src="https://github.com/user-attachments/assets/dc832329-1196-426a-89c7-891b3ebab7af" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Change the city of student ID 5 to Chennai.
 
 ```sql
--- Paste your SQL code below for Question 7
+UPDATE STUDENT
+SET CITY = 'Chennai'
+WHERE ID = 5;
+
+COMMIT;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="620" height="372" alt="image" src="https://github.com/user-attachments/assets/6d2889ec-aa23-4f07-a947-e8786ecebcba" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
-
+Delete the student record whose ID is 7.
 ```sql
--- Paste your SQL code below for Question 8
+DELETE FROM STUDENT
+WHERE ID = 7;
+
+COMMIT;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="512" height="357" alt="image" src="https://github.com/user-attachments/assets/7bbff8ee-c25b-481c-be7c-69e6ed66b6e6" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Delete all students who scored less than 70 marks.
 
 ```sql
--- Paste your SQL code below for Question 9
+DELETE FROM STUDENT
+WHERE MARKS < 70;
+
+COMMIT;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="543" height="351" alt="image" src="https://github.com/user-attachments/assets/ca995e33-bf8e-4906-97b0-b71b3941d572" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Display the names of students who belong to Chennai, arranged in ascending order of marks.
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT NAME, MARKS
+FROM STUDENT
+WHERE CITY = 'Chennai'
+ORDER BY MARKS ASC;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="536" height="252" alt="image" src="https://github.com/user-attachments/assets/5eb8e220-b22c-4645-8963-e640072a3b88" />
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.

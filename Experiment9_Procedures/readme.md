@@ -63,6 +63,38 @@ Key Differences:
 **Expected Output:**  
 Square of 6 is 36
 
+# program
+```
+DECLARE
+    CURSOR emp_cur IS
+        SELECT emp_name, designation FROM employees;
+    v_name employees.emp_name%TYPE;
+    v_desig employees.designation%TYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_cur;
+    LOOP
+        FETCH emp_cur INTO v_name, v_desig;
+        EXIT WHEN emp_cur%NOTFOUND;
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Designation: ' || v_desig);
+    END LOOP;
+    CLOSE emp_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employee records found.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="487" height="150" alt="image" src="https://github.com/user-attachments/assets/4eb553d7-6486-41ed-8248-c5261b80e8cb" />
+
 ---
 
 ## 2. Write a PL/SQL Function to Return the Factorial of a Number
@@ -77,6 +109,39 @@ Square of 6 is 36
 **Expected Output:**  
 Factorial of 5 is 120
 
+# program
+```
+DECLARE
+    CURSOR emp_sal_cur (p_min NUMBER, p_max NUMBER) IS
+        SELECT emp_name, salary FROM employees
+        WHERE salary BETWEEN p_min AND p_max;
+    v_name employees.emp_name%TYPE;
+    v_sal employees.salary%TYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_sal_cur(50000, 70000);
+    LOOP
+        FETCH emp_sal_cur INTO v_name, v_sal;
+        EXIT WHEN emp_sal_cur%NOTFOUND;
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Salary: ' || v_sal);
+    END LOOP;
+    CLOSE emp_sal_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the given salary range.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="426" height="117" alt="image" src="https://github.com/user-attachments/assets/0c23f790-9056-4f05-9c5d-21b38de201d2" />
+
 ---
 
 ## 3. Write a PL/SQL Procedure to Check Whether a Number is Even or Odd
@@ -89,6 +154,33 @@ Factorial of 5 is 120
 
 **Expected Output:**  
 12 is Even
+
+# program
+```
+DECLARE
+    CURSOR emp_dept_cur IS
+        SELECT emp_name, dept_no FROM employees;
+    v_count NUMBER := 0;
+BEGIN
+    FOR rec IN emp_dept_cur LOOP
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('Name: ' || rec.emp_name || ' | Dept No: ' || rec.dept_no);
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the table.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="447" height="162" alt="image" src="https://github.com/user-attachments/assets/5eb8c03a-b236-4e9d-8410-80f18e78fa2d" />
+
 
 ---
 
@@ -103,6 +195,37 @@ Factorial of 5 is 120
 
 **Expected Output:**  
 Reversed number of 1234 is 4321
+```
+DECLARE
+    CURSOR emp_row_cur IS
+        SELECT emp_id, emp_name, designation, salary FROM employees;
+    v_emp emp_row_cur%ROWTYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_row_cur;
+    LOOP
+        FETCH emp_row_cur INTO v_emp;
+        EXIT WHEN emp_row_cur%NOTFOUND;
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('ID: ' || v_emp.emp_id || ', Name: ' || v_emp.emp_name ||
+                             ', Designation: ' || v_emp.designation || ', Salary: ' || v_emp.salary);
+    END LOOP;
+    CLOSE emp_row_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employee records available.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+
+<img width="620" height="155" alt="image" src="https://github.com/user-attachments/assets/ab027a71-2509-4f7a-a92f-067f950a05e9" />
 
 ---
 
@@ -121,6 +244,42 @@ Multiplication table of 5:
 5 x 3 = 15  
 ...  
 5 x 10 = 50
+
+# program
+```
+DECLARE
+    CURSOR emp_upd_cur IS
+        SELECT emp_id, emp_name, salary FROM employees
+        WHERE dept_no = 10
+        FOR UPDATE OF salary;
+    v_count NUMBER := 0;
+BEGIN
+    FOR rec IN emp_upd_cur LOOP
+        v_count := v_count + 1;
+        UPDATE employees
+        SET salary = salary * 1.10
+        WHERE CURRENT OF emp_upd_cur;
+
+        DBMS_OUTPUT.PUT_LINE('Updated salary for ' || rec.emp_name || ' (ID: ' || rec.emp_id || ')');
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+    COMMIT;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the specified department to update.');
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="392" height="107" alt="image" src="https://github.com/user-attachments/assets/dbaf4d5e-05eb-478b-ac21-ec6ab1779e32" />
+
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.

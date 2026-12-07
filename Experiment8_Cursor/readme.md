@@ -79,6 +79,39 @@ END;
 **Output:**  
 The program should display the employee details or an error message.
 
+# program
+```
+DECLARE
+    CURSOR emp_cur IS
+        SELECT emp_name, designation FROM employees;
+    v_name employees.emp_name%TYPE;
+    v_desig employees.designation%TYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_cur;
+    LOOP
+        FETCH emp_cur INTO v_name, v_desig;
+        EXIT WHEN emp_cur%NOTFOUND;
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Designation: ' || v_desig);
+    END LOOP;
+    CLOSE emp_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employee records found.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+
+<img width="461" height="165" alt="image" src="https://github.com/user-attachments/assets/dcddd808-0f36-48b8-9f7b-57750d1af2d6" />
+
 ---
 
 ### **Question 2: Parameterized Cursor with Exception Handling**
@@ -97,6 +130,40 @@ The program should display the employee details or an error message.
 
 **Output:**  
 The program should display the employee details within the specified salary range or an error message if no data is found.
+
+# program
+```
+DECLARE
+    CURSOR emp_sal_cur (p_min NUMBER, p_max NUMBER) IS
+        SELECT emp_name, salary FROM employees
+        WHERE salary BETWEEN p_min AND p_max;
+    v_name employees.emp_name%TYPE;
+    v_sal employees.salary%TYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_sal_cur(50000, 70000);
+    LOOP
+        FETCH emp_sal_cur INTO v_name, v_sal;
+        EXIT WHEN emp_sal_cur%NOTFOUND;
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Salary: ' || v_sal);
+    END LOOP;
+    CLOSE emp_sal_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the given salary range.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="420" height="110" alt="image" src="https://github.com/user-attachments/assets/3f144d32-1707-45a9-b233-11f3f16baad1" />
+
 
 ---
 
@@ -117,6 +184,33 @@ The program should display the employee details within the specified salary rang
 **Output:**  
 The program should display employee names with their department numbers or the appropriate error message if no data is found.
 
+# program
+```
+DECLARE
+    CURSOR emp_dept_cur IS
+        SELECT emp_name, dept_no FROM employees;
+    v_count NUMBER := 0;
+BEGIN
+    FOR rec IN emp_dept_cur LOOP
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('Name: ' || rec.emp_name || ' | Dept No: ' || rec.dept_no);
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the table.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+
+# output
+<img width="386" height="137" alt="image" src="https://github.com/user-attachments/assets/709619b5-d281-4420-be3e-06381fdb6714" />
+
 ---
 
 ### **Question 4: Cursor with `%ROWTYPE` and Exception Handling**
@@ -136,6 +230,39 @@ The program should display employee names with their department numbers or the a
 **Output:**  
 The program should display employee records or the appropriate error message if no data is found.
 
+# program
+```
+DECLARE
+    CURSOR emp_row_cur IS
+        SELECT emp_id, emp_name, designation, salary FROM employees;
+    v_emp emp_row_cur%ROWTYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_row_cur;
+    LOOP
+        FETCH emp_row_cur INTO v_emp;
+        EXIT WHEN emp_row_cur%NOTFOUND;
+        v_count := v_count + 1;
+        DBMS_OUTPUT.PUT_LINE('ID: ' || v_emp.emp_id || ', Name: ' || v_emp.emp_name || 
+                             ', Designation: ' || v_emp.designation || ', Salary: ' || v_emp.salary);
+    END LOOP;
+    CLOSE emp_row_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employee records available.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="378" height="160" alt="image" src="https://github.com/user-attachments/assets/3f6b676d-fc8b-401e-8bee-72eea38cc328" />
+
+
 ---
 
 ### **Question 5: Cursor with FOR UPDATE Clause and Exception Handling**
@@ -154,6 +281,43 @@ The program should display employee records or the appropriate error message if 
 
 **Output:**  
 The program should update employee salaries and display a message, or it should display an error message if no data is found.
+
+# program
+```
+DECLARE
+    CURSOR emp_upd_cur IS
+        SELECT emp_id, emp_name, salary FROM employees
+        WHERE dept_no = 10
+        FOR UPDATE OF salary;
+    v_count NUMBER := 0;
+BEGIN
+    FOR rec IN emp_upd_cur LOOP
+        v_count := v_count + 1;
+        UPDATE employees
+        SET salary = salary * 1.10
+        WHERE CURRENT OF emp_upd_cur;
+        
+        DBMS_OUTPUT.PUT_LINE('Updated salary for ' || rec.emp_name || ' (ID: ' || rec.emp_id || ')');
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+    
+    COMMIT;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No employees found in the specified department to update.');
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Unexpected Error: ' || SQLERRM);
+END;
+/
+```
+# output
+<img width="420" height="100" alt="image" src="https://github.com/user-attachments/assets/bd3a75c6-9e9a-4671-bbe6-ffd57c89c5d3" />
+
+
 
 ---
 

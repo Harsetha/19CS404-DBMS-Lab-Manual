@@ -84,7 +84,9 @@ where commission between 0.12 and 0.14;
 **Question 2**
 ---
 Write a SQL statement to Update the per_unit_price to 25 and total_price accordingly in purchases table where purchase_date is '2022-08-15' and product_id is 12.
+
 <img width="293" height="278" alt="image" src="https://github.com/user-attachments/assets/045e87a2-0604-4627-988e-13d9517e3b7a" />
+
 
 For example:
 
@@ -124,6 +126,7 @@ sell_price
 reorder_lvl
 quantity
 supplier_id
+
 <img width="700" height="102" alt="image" src="https://github.com/user-attachments/assets/41ae84e2-000c-49a9-b894-826285f46835" />
 
 
